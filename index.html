@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spark Systems - Soluções de Alta Performance em Gestão Pública, Inteligência de Dados e Desenvolvimento Web com Python.">
+    <meta name="author" content="Spark Systems | Philipe & Carlos Felipe">
+    <meta name="keywords" content="LegisPark, GEROT, GeoRenda, Sistemas Públicos, Python, Flask, Desenvolvimento Web, Maranhão">
+    
+    <title>Spark Systems | Inteligência e Gestão Pública</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. ROOT VARIABLES & THEME CONFIGURATION
+           ========================================================================== */
+        :root {
+            /* --- Dimensões & Layout --- */
+            --container-width: 1280px;
+            --header-height: 90px;
+            --border-radius-sm: 6px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 24px;
+            --border-radius-pill: 50px;
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.3s ease-in-out;
+            --transition-slow: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+            /* --- Cores Base (Light Mode Default) --- */
+            --primary-hue: 220;  /* Azul Tech */
+            --secondary-hue: 270; /* Roxo Inovação */
+            --accent-hue: 160;    /* Verde Dados/Sucesso */
+
+            --color-primary: hsl(var(--primary-hue), 90%, 50%);
+            --color-primary-dark: hsl(var(--primary-hue), 90%, 35%);
+            --color-primary-light: hsl(var(--primary-hue), 90%, 95%);
+            
+            --color-secondary: hsl(var(--secondary-hue), 80%, 60%);
+            --color-accent: hsl(var(--accent-hue), 80%, 45%);
+
+            /* Backgrounds */
+            --bg-body: #ffffff;
+            --bg-surface: #f8f9fa;
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            
+            /* Textos */
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --text-inverse: #ffffff;
+
+            /* Bordas e Divisores */
+            --border-color: #e5e7eb;
+            --border-focus: rgba(15, 98, 254, 0.4);
+
+            /* Sombras */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-neon: 0 0 0 transparent; /* Sem neon no light mode */
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            --gradient-surface: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        /* --- DARK MODE OVERRIDES --- */
+        [data-theme="dark"] {
+            /* Cores Base Ajustadas para Dark */
+            --color-primary: hsl(var(--primary-hue), 80%, 60%);
+            --color-primary-dark: hsl(var(--primary-hue), 80%, 45%);
+            --color-primary-light: rgba(59, 130, 246, 0.15);
+
+            /* Backgrounds */
+            --bg-body: #0f1115;
+            --bg-surface: #161b22;
+            --bg-card: #1f2937;
+            --bg-glass: rgba(31, 41, 55, 0.85);
+
+            /* Textos */
+            --text-main: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #6b7280;
+            --text-inverse: #111827;
+
+            /* Bordas */
+            --border-color: #374151;
+
+            /* Sombras e Efeitos */
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-neon: 0 0 20px rgba(59, 130, 246, 0.15); /* Glow sutil */
+
+            --gradient-surface: linear-gradient(180deg, #161b22 0%, #0f1115 100%);
+        }
+
+        /* ==========================================================================
+           2. RESET & GLOBAL STYLES
+           ========================================================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-medium), color var(--transition-medium);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-main);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* Scrollbar Customizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
+        }
+
+        /* ==========================================================================
+           3. UTILITY CLASSES & GRID
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+        
+        @media(max-width: 768px) {
+            .section-padding { padding: 80px 0; }
+        }
+
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        
+        .d-flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 1rem; }
+        .gap-2 { gap: 2rem; }
+        
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+
+        .bg-surface { background-color: var(--bg-surface); }
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        @media (max-width: 1024px) {
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        }
+
+        /* ==========================================================================
+           4. COMPONENTS (Buttons, Cards, Badges)
+           ========================================================================== */
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: var(--border-radius-pill);
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--color-primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-main);
+        }
+        .btn-ghost:hover {
+            background: var(--bg-surface);
+            color: var(--color-primary);
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 2.5rem;
+            transition: all var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .card-glowing:hover {
+            box-shadow: var(--shadow-neon);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 1rem;
+        }
+
+        .badge-primary {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+        /* Section Titles */
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            opacity: 0.8;
+        }
+
+        /* ==========================================================================
+           5. HEADER & NAVIGATION
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            z-index: 1000;
+            transition: all var(--transition-medium);
+            background: rgba(255, 255, 255, 0.05); /* Transparente inicio */
+        }
+
+        .header.scrolled {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            height: 80px;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--color-primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            margin-right: 15px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-surface);
+            color: var(--color-primary);
+        }
+
+        .theme-icon {
+            width: 20px;
+            height: 20px;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 992px) {
+            .main-nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background: var(--bg-body);
+                flex-direction: column;
+                padding: 100px 40px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+                transition: 0.4s ease;
+            }
+            .main-nav.active { right: 0; }
+            .mobile-menu-btn { display: block; z-index: 1001; }
+            .header-actions { display: none; } /* Esconde botoes no mobile para simplificar */
+        }
+
+        /* ==========================================================================
+           6. HERO SECTION
+           ========================================================================== */
+        .hero {
+            padding-top: 160px;
+            padding-bottom: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Abstract Shapes */
+        .hero-bg-shape {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: pulse 8s infinite alternate;
+        }
+
+        .shape-1 {
+            top: -10%;
+            right: -5%;
+            width: 600px;
+            height: 600px;
+            background: var(--color-primary);
+            border-radius: 50%;
+        }
+
+        .shape-2 {
+            bottom: 0%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-stats {
+            margin-top: 3rem;
+            display: flex;
+            gap: 3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+            color: var(--color-primary);
+        }
+        
+        .stat-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .hero-image-container {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .hero-image {
+            width: 100%;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            padding: 10px;
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: rotateY(0) rotateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+            .hero-image-container { margin-top: 3rem; transform: none; }
+            .hero-image { transform: none; }
+        }
+
+        /* ==========================================================================
+           7. PRODUCTS & SERVICES
+           ========================================================================== */
+        .product-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            transition: var(--transition-medium);
+        }
+
+        .card:hover .product-icon-box {
+            background: var(--color-primary);
+            color: #ffffff;
+        }
+
+        .product-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .product-list li svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            color: var(--color-accent);
+            flex-shrink: 0;
+        }
+
+        /* Detailed Feature Sections (Alternating) */
+        .feature-block {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+
+        .feature-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text { flex: 1; }
+        .feature-visual { flex: 1; }
+
+        .feature-visual img, .feature-visual .mockup {
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Tab System for Tech Stack */
+        .tabs-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           8. PRICING & CTA
+           ========================================================================== */
+        .pricing-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .pricing-header {
+            text-align: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 1rem 0 0.5rem;
+        }
+
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-body {
+            flex-grow: 1;
+        }
+
+        .cta-section {
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2, .cta-section p { color: white; }
+        
+        /* ==========================================================================
+           9. CONTACT & FOOTER
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        .contact-info-card {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            color: var(--text-main);
+            font-family: inherit;
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .footer {
+            background: var(--bg-surface);
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+            margin-top: 5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer h5 { margin-bottom: 1.5rem; font-size: 1.1rem; }
+        
+        .footer-links li { margin-bottom: 0.75rem; }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover { color: var(--color-primary); }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 576px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .feature-block { flex-direction: column; }
+            .feature-block.reverse { flex-direction: column; }
+        }
+
+        /* ==========================================================================
+           10. ANIMATIONS & EXTRAS
+           ========================================================================== */
+        /* WhatsApp Floating Button */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wa-float:hover { transform: scale(1.1) rotate(10deg); }
+        .wa-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25D366;
+            opacity: 0.5;
+            z-index: -1;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Reveal Animation Class */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 600px;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-md);
+            position: relative;
+            transform: scale(0.9);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-overlay.open .modal { transform: scale(1); }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </div>
+                Spark<span style="color: var(--color-primary)">.</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav">
+                <a href="#hero" class="nav-link active">Início</a>
+                <a href="#produtos" class="nav-link">Ecossistema</a>
+                <a href="#features" class="nav-link">Funcionalidades</a>
+                <a href="#planos" class="nav-link">Planos</a>
+                <a href="#sobre" class="nav-link">A Spark</a>
+                <a href="#contato" class="btn btn-primary" style="margin-top: 20px; display: none;" id="mobile-cta">Fale Conosco</a>
+            </nav>
+
+            <div class="d-flex items-center header-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Alternar Tema">
+                    <svg class="theme-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    </button>
+                <a href="#contato" class="btn btn-primary">Agendar Demo</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <section id="hero" class="hero bg-surface">
+        <div class="hero-bg-shape shape-1"></div>
+        <div class="hero-bg-shape shape-2"></div>
+
+        <div class="container">
+            <div class="grid grid-2 items-center">
+                <div class="hero-content reveal-up">
+                    <span class="badge badge-primary">Versão 2026 Disponível</span>
+                    <h1 class="text-gradient">Gestão Inteligente para Resultados Reais.</h1>
+                    <p>
+                        Unificamos <strong>Gestão Política (LegisPark)</strong>, <strong>Produtividade (GEROT)</strong> e <strong>Inteligência Geográfica (GeoRenda)</strong> em um ecossistema desenvolvido sob medida com Python & Flask.
+                    </p>
+                    <div class="d-flex gap-1" style="flex-wrap: wrap;">
+                        <a href="#produtos" class="btn btn-primary">
+                            Explorar Produtos
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:8px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <button onclick="openWhatsApp()" class="btn btn-outline">
+                            Falar no WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h4>+15k</h4>
+                            <span>Demandas Geridas</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>99.9%</h4>
+                            <span>Uptime Garantido</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4>LGPD</h4>
+                            <span>Compliance Total</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image-container reveal-up" style="animation-delay: 0.2s;">
+                    <div class="hero-image">
+                        <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; border-radius: 8px;">
+                            <rect width="800" height="600" rx="8" fill="var(--bg-body)"/>
+                            <rect x="0" y="0" width="200" height="600" fill="var(--bg-surface)" opacity="0.5"/>
+                            <rect x="30" y="40" width="100" height="30" rx="4" fill="var(--color-primary)" opacity="0.2"/>
+                            <rect x="30" y="100" width="140" height="15" rx="4" fill="var(--text-muted)" opacity="0.2"/>
+                            <rect x="30" y="140" width="120" height="15" rx="4" fill="var(--text-muted)" opacity="0.2"/>
+                            <rect x="30" y="180" width="130" height="15" rx="4" fill="var(--text-muted)" opacity="0.2"/>
+                            
+                            <rect x="240" y="40" width="160" height="100" rx="8" fill="var(--color-primary)" opacity="0.1"/>
+                            <rect x="420" y="40" width="160" height="100" rx="8" fill="var(--color-secondary)" opacity="0.1"/>
+                            <rect x="600" y="40" width="160" height="100" rx="8" fill="var(--color-accent)" opacity="0.1"/>
+                            
+                            <rect x="240" y="180" width="520" height="300" rx="8" fill="var(--bg-surface)" stroke="var(--border-color)" stroke-width="2"/>
+                            <path d="M280 400 L350 350 L420 380 L500 280 L600 320 L700 250" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="350" cy="350" r="6" fill="white" stroke="var(--color-primary)" stroke-width="2"/>
+                            <circle cx="500" cy="280" r="6" fill="white" stroke="var(--color-primary)" stroke-width="2"/>
+                            <circle cx="700" cy="250" r="6" fill="white" stroke="var(--color-primary)" stroke-width="2"/>
+                            
+                            <rect x="580" y="450" width="180" height="120" rx="8" fill="var(--bg-card)" style="filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));"/>
+                             <rect x="600" y="470" width="140" height="10" rx="5" fill="var(--color-accent)"/>
+                             <rect x="600" y="490" width="100" height="10" rx="5" fill="var(--border-color)"/>
+                             <rect x="600" y="530" width="60" height="25" rx="12.5" fill="var(--color-primary)"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="badge badge-primary">NOSSO PORTFÓLIO</span>
+                <h2>Ecossistema Spark</h2>
+                <p>Quatro pilares tecnológicos para cobrir todas as necessidades da gestão moderna.</p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card card-glowing reveal-up">
+                    <div class="product-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>LegisPark</h3>
+                    <p>O sistema definitivo para Gabinetes Parlamentares e Gestão de Protocolos.</p>
+                    <ul class="product-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Controle de Ofícios e Emendas</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Geração Automática de Documentos</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Alertas de Vencimento de Prazos</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" onclick="openModal('legispark')">Ver Detalhes</button>
+                </div>
+
+                <div class="card card-glowing reveal-up" style="animation-delay: 0.1s;">
+                    <div class="product-icon-box">
+                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                    </div>
+                    <h3>GEROT</h3>
+                    <p>Gerenciador de Rotinas de Trabalho. Organize sua equipe com metodologia Kanban.</p>
+                    <ul class="product-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Painel de Tarefas (Kanban)</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Relatórios de Produtividade</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Login Hierárquico (Gestor/Técnico)</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" onclick="openModal('gerot')">Ver Detalhes</button>
+                </div>
+
+                <div class="card card-glowing reveal-up" style="animation-delay: 0.2s;">
+                    <div class="product-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                    </div>
+                    <h3>GeoRenda</h3>
+                    <p>Inteligência Geográfica para cruzamento de dados sociais e econômicos.</p>
+                    <ul class="product-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Mapas de Calor (Heatmaps)</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Dados Demográficos por Bairro</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Análise de Território Político</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" onclick="openModal('georenda')">Ver Detalhes</button>
+                </div>
+
+                <div class="card card-glowing reveal-up" style="animation-delay: 0.3s;">
+                    <div class="product-icon-box">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h3>Presença Digital Política</h3>
+                    <p>Sites institucionais para Vereadores, Prefeitos e Secretários (Modelo Ver. Daniel).</p>
+                    <ul class="product-list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Biografia e Prestação de Contas</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Agenda Oficial Integrada</li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Captura de Leads (WhatsApp)</li>
+                    </ul>
+                    <button class="btn btn-outline w-full" onclick="openModal('web')">Ver Detalhes</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section-padding bg-surface">
+        <div class="container">
+            
+            <div class="feature-block reveal-up">
+                <div class="feature-text">
+                    <span class="badge badge-primary">GESTÃO DE GABINETE</span>
+                    <h3>Controle Total do Mandato</h3>
+                    <p>O <strong>LegisPark</strong> elimina o caos das planilhas. Cadastre ofícios recebidos e expedidos, vincule a órgãos competentes e receba alertas automáticos quando um prazo estiver expirando.</p>
+                    <p>Com nosso sistema, você consegue gerar relatórios de atuação parlamentar em segundos, filtrando por bairro, tipo de demanda ou status de resolução.</p>
+                    <ul class="product-list mt-2">
+                        <li><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Banco de dados de Eleitores e Lideranças</li>
+                        <li><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Integração com modelos de Ofício Word/PDF</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                     <svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="mockup bg-card">
+                        <rect width="600" height="400" fill="var(--bg-card)"/>
+                        <rect x="20" y="20" width="560" height="40" rx="4" fill="var(--bg-surface)"/>
+                        <rect x="20" y="80" width="120" height="300" rx="4" fill="var(--bg-surface)"/>
+                        <rect x="160" y="80" width="420" height="40" rx="4" fill="var(--color-primary)" opacity="0.1"/>
+                        <rect x="160" y="130" width="420" height="30" rx="2" fill="var(--border-color)" opacity="0.3"/>
+                        <rect x="160" y="170" width="420" height="30" rx="2" fill="var(--border-color)" opacity="0.3"/>
+                        <rect x="160" y="210" width="420" height="30" rx="2" fill="var(--border-color)" opacity="0.3"/>
+                        <rect x="160" y="250" width="420" height="30" rx="2" fill="var(--border-color)" opacity="0.3"/>
+                        
+                        <rect x="480" y="135" width="80" height="20" rx="10" fill="var(--color-accent)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="feature-block reverse reveal-up">
+                <div class="feature-text">
+                    <span class="badge badge-primary" style="background: var(--color-secondary); color: white;">PRODUTIVIDADE</span>
+                    <h3>Rotinas Organizadas, Equipe Eficiente</h3>
+                    <p>O <strong>GEROT</strong> traz a metodologia ágil para o setor público e empresas. Esqueça as conversas perdidas no WhatsApp. Centralize demandas, atribua responsáveis e acompanhe o progresso em tempo real.</p>
+                    <p>O sistema permite visualização em lista ou Kanban (A Fazer, Fazendo, Feito), garantindo que nenhuma tarefa seja esquecida.</p>
+                    <ul class="product-list mt-2">
+                        <li><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Anexos de Arquivos e Histórico de Ações</li>
+                        <li><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Níveis de Acesso (Administrador x Colaborador)</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="mockup bg-card">
+                        <rect width="600" height="400" fill="var(--bg-card)"/>
+                        <rect x="20" y="20" width="170" height="360" rx="8" fill="var(--bg-surface)"/>
+                        <rect x="210" y="20" width="170" height="360" rx="8" fill="var(--bg-surface)"/>
+                        <rect x="400" y="20" width="170" height="360" rx="8" fill="var(--bg-surface)"/>
+                        
+                        <rect x="35" y="60" width="140" height="80" rx="4" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1"/>
+                        <rect x="35" y="150" width="140" height="80" rx="4" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1"/>
+                        
+                        <rect x="225" y="60" width="140" height="100" rx="4" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1"/>
+                        <rect x="225" y="70" width="100" height="8" rx="4" fill="var(--color-secondary)" opacity="0.5"/>
+                        
+                        <rect x="415" y="60" width="140" height="60" rx="4" fill="var(--bg-card)" stroke="var(--border-color)" stroke-width="1"/>
+                        <circle cx="530" cy="100" r="10" fill="var(--color-accent)"/>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tecnologia Sob o Capô</h2>
+                <p>Não usamos construtores de sites genéricos. Desenvolvemos engenharia de software.</p>
+            </div>
+
+            <div class="tabs-container reveal-up">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="openTab(event, 'backend')">Backend (Python)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'frontend')">Frontend & UX</button>
+                    <button class="tab-btn" onclick="openTab(event, 'security')">Infraestrutura</button>
+                </div>
+
+                <div id="backend" class="tab-content active">
+                    <div class="grid grid-2 items-center">
+                        <div>
+                            <h3>Arquitetura MVC Robusta</h3>
+                            <p>Utilizamos <strong>Flask</strong> (Microframework Python) estruturado em Model-View-Controller. Isso garante código limpo, manutenção rápida e escalabilidade.</p>
+                            <p>Nossas automações processam dados complexos, geram PDFs dinâmicos e integram APIs (WhatsApp, Google Sheets) com performance nativa.</p>
+                        </div>
+                        <div class="text-center">
+                            <span style="font-size: 5rem; color: var(--text-muted); opacity: 0.2; font-weight: 800;">PY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="frontend" class="tab-content">
+                    <div class="grid grid-2 items-center">
+                        <div>
+                            <h3>Design Responsivo & Acessível</h3>
+                            <p>Interfaces construídas com HTML5 semântico, CSS3 Moderno (Grid/Flexbox) e Javascript otimizado. Sem bibliotecas pesadas que deixam o site lento.</p>
+                            <p>Foco total na experiência Mobile (Celular), onde 90% dos acessos políticos acontecem.</p>
+                        </div>
+                        <div class="text-center">
+                            <span style="font-size: 5rem; color: var(--text-muted); opacity: 0.2; font-weight: 800;">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="security" class="tab-content">
+                    <div class="grid grid-2 items-center">
+                        <div>
+                            <h3>Hospedagem & Segurança</h3>
+                            <p>Deploy em servidores Linux dedicados (Hostgator/VPS). Implementamos certificados SSL (Cadeado HTTPS), proteção contra ataques DDoS e backups diários dos bancos de dados.</p>
+                        </div>
+                        <div class="text-center">
+                            <span style="font-size: 5rem; color: var(--text-muted); opacity: 0.2; font-weight: 800;">SEC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planos" class="section-padding bg-surface">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="badge badge-primary">INVESTIMENTO</span>
+                <h2>Planos Adaptáveis</h2>
+                <p>Do vereador iniciante à grande secretaria estadual.</p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card pricing-card reveal-up">
+                    <div class="pricing-header">
+                        <h4>Spark Web</h4>
+                        <div class="price">R$ 1.5k<small>/projeto</small></div>
+                        <p>Site Institucional + Captura</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="product-list">
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Landing Page (Modelo Daniel)</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Botão WhatsApp Inteligente</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Hospedagem por 1 ano</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline w-full" onclick="openWhatsApp()">Contratar</button>
+                </div>
+
+                <div class="card pricing-card card-glowing reveal-up" style="border: 2px solid var(--color-primary); transform: scale(1.05);">
+                    <div class="badge badge-primary" style="position: absolute; top: 15px; right: 15px;">POPULAR</div>
+                    <div class="pricing-header">
+                        <h4>Gestão Total</h4>
+                        <div class="price">Consulte<small>/mês</small></div>
+                        <p>LegisPark + GEROT</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="product-list">
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 5 Usuários Administrativos</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Gestão de Ofícios Ilimitada</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Painel Kanban de Tarefas</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Suporte Prioritário</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary w-full" onclick="openWhatsApp()">Orçamento</button>
+                </div>
+
+                <div class="card pricing-card reveal-up">
+                    <div class="pricing-header">
+                        <h4>Intelligence</h4>
+                        <div class="price">Custom</div>
+                        <p>GeoRenda + Consultoria</p>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="product-list">
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Mapeamento Geográfico</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Cruzamento de Dados (Big Data)</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Servidor Dedicado (VPS)</li>
+                            <li><svg viewBox="0 0 24 24" stroke="green" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Treinamento In-Company</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline w-full" onclick="openWhatsApp()">Falar com Especialista</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="cta-section reveal-up">
+                <h2>Pronto para modernizar sua gestão?</h2>
+                <p style="margin-top: 1rem; margin-bottom: 2rem;">Entre em contato hoje e agende uma demonstração gratuita dos nossos sistemas.</p>
+                <div class="d-flex justify-center gap-1">
+                    <button onclick="openWhatsApp()" class="btn" style="background: white; color: var(--color-primary);">Chamar no WhatsApp</button>
+                    <a href="#contato" class="btn" style="border: 2px solid white; color: white;">Enviar E-mail</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section-padding bg-surface">
+        <div class="container">
+            <div class="grid contact-grid">
+                <div class="reveal-up">
+                    <div class="section-header text-left" style="margin-bottom: 2rem;">
+                        <h2>Vamos Conversar</h2>
+                        <p>Estamos baseados em São Luís - MA, prontos para atender demandas presenciais ou remotas.</p>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div style="width: 40px; height: 40px; background: var(--color-primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 style="margin:0;">Carlos Felipe</h5>
+                            <p style="margin:0; font-size: 0.9rem;">+55 98 98226-0903</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                         <div style="width: 40px; height: 40px; background: var(--color-primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div>
+                            <h5 style="margin:0;">E-mail Oficial</h5>
+                            <p style="margin:0; font-size: 0.9rem;">sistemas.spark@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card reveal-up" style="animation-delay: 0.2s;">
+                    <form onsubmit="event.preventDefault(); openWhatsAppCustom();">
+                        <div class="grid grid-2" style="gap: 1rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <label class="form-label">Seu Nome</label>
+                                <input type="text" id="form-name" class="form-control" placeholder="Ex: João Silva" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Telefone</label>
+                                <input type="tel" id="form-phone" class="form-control" placeholder="(98) 99999-9999">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Interesse Principal</label>
+                            <select id="form-interest" class="form-control">
+                                <option value="LegisPark">Gestão Legislativa (LegisPark)</option>
+                                <option value="GEROT">Gestão de Equipes (GEROT)</option>
+                                <option value="GeoRenda">Inteligência de Dados (GeoRenda)</option>
+                                <option value="Site">Site Político (Web)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Mensagem</label>
+                            <textarea id="form-message" class="form-control" rows="4" placeholder="Descreva brevemente sua necessidade..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-full">Enviar Solicitação</button>
+                        <p style="font-size: 0.8rem; text-align: center; margin-top: 1rem; color: var(--text-muted);">
+                            Ao enviar, você será redirecionado para o WhatsApp do nosso consultor.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo" style="margin-bottom: 1.5rem;">
+                        <div class="logo-icon" style="width: 32px; height: 32px;">
+                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        Spark.
+                    </a>
+                    <p style="font-size: 0.95rem; max-width: 300px;">
+                        Desenvolvemos o futuro da gestão pública com tecnologia de ponta, ética e transparência.
+                    </p>
+                </div>
+                
+                <div>
+                    <h5>Produtos</h5>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openModal('legispark')">LegisPark</a></li>
+                        <li><a href="#" onclick="openModal('gerot')">GEROT</a></li>
+                        <li><a href="#" onclick="openModal('georenda')">GeoRenda</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5>Empresa</h5>
+                    <ul class="footer-links">
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#contato">Carreiras</a></li>
+                        <li><a href="#contato">Blog Tech</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5>Legal</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">LGPD</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Spark Systems. Todos os direitos reservados.</div>
+                <div class="d-flex gap-1">
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modal-overlay">
+        </div>
+
+    <a href="#" onclick="openWhatsApp()" class="wa-float" title="Fale no WhatsApp">
+        <div class="wa-pulse"></div>
+        <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    </a>
+
+    <script>
+        /**
+         * SPARK SYSTEMS CORE JS
+         * Handles: Theme Toggling, Modals, Animations, WhatsApp Logic
+         */
+
+        // --- 1. DARK/LIGHT MODE TOGGLE ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        
+        // Icons
+        const iconSun = '<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+        const iconMoon = '<svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+        function setTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeToggleBtn.innerHTML = theme === 'dark' ? iconSun : iconMoon;
+        }
+
+        // Check Local Storage or System Preference
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else {
+            setTheme(systemPrefersDark ? 'dark' : 'light');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // --- 2. MODAL SYSTEM (Dynamic Content) ---
+        const modalOverlay = document.getElementById('modal-overlay');
+        
+        // Data for Modals based on the .md files
+        const productData = {
+            'legispark': {
+                title: 'LegisPark - Gestão Parlamentar',
+                content: `
+                    <p>O <strong>LegisPark</strong> centraliza todas as demandas do seu gabinete.</p>
+                    <ul class="product-list" style="margin: 20px 0;">
+                        <li>✅ <strong>Cadastro de Demandas:</strong> Registre solicitações de eleitores e ofícios.</li>
+                        <li>✅ <strong>Geração de Documentos:</strong> Crie ofícios PDF automaticamente com base em modelos.</li>
+                        <li>✅ <strong>Alertas:</strong> Receba notificações sobre prazos de respostas de secretarias.</li>
+                        <li>✅ <strong>Banco de Dados:</strong> Histórico completo de interações com lideranças.</li>
+                    </ul>
+                    <p><em>Tecnologia: Python Flask + PostgreSQL.</em></p>
+                `
+            },
+            'gerot': {
+                title: 'GEROT - Gerenciador de Rotinas',
+                content: `
+                    <p>O <strong>GEROT</strong> é focado na produtividade interna da equipe.</p>
+                    <ul class="product-list" style="margin: 20px 0;">
+                        <li>✅ <strong>Dashboard Kanban:</strong> Arraste tarefas entre "A Fazer", "Fazendo" e "Feito".</li>
+                        <li>✅ <strong>Hierarquia:</strong> Perfis de Administrador (visão total) e Técnico (visão de tarefas).</li>
+                        <li>✅ <strong>Relatórios:</strong> Exporte PDFs com o resumo de atividades semanais.</li>
+                        <li>✅ <strong>Anexos:</strong> Salve documentos e imagens diretamente na tarefa.</li>
+                    </ul>
+                `
+            },
+            'georenda': {
+                title: 'GeoRenda - Inteligência Geográfica',
+                content: `
+                    <p>Transforme dados demográficos em votos e políticas públicas assertivas.</p>
+                    <ul class="product-list" style="margin: 20px 0;">
+                        <li>✅ <strong>Heatmaps:</strong> Visualize onde estão as maiores demandas do município.</li>
+                        <li>✅ <strong>Dados Sociais:</strong> Integre dados do Censo e CadÚnico (dados públicos).</li>
+                        <li>✅ <strong>Estratégia:</strong> Defina rotas de campanha ou locais para obras baseadas em dados.</li>
+                    </ul>
+                `
+            },
+            'web': {
+                title: 'Sites Institucionais Políticos',
+                content: `
+                    <p>Baseado no modelo de sucesso do <em>Vereador Daniel</em>.</p>
+                    <ul class="product-list" style="margin: 20px 0;">
+                        <li>✅ <strong>Home Otimizada:</strong> Quem é você, o que faz e como ajudar.</li>
+                        <li>✅ <strong>Transparência:</strong> Seção automática para prestação de contas.</li>
+                        <li>✅ <strong>SEO Local:</strong> Otimizado para buscas "Vereador em [Sua Cidade]".</li>
+                    </ul>
+                `
+            }
+        };
+
+        window.openModal = function(productId) {
+            const data = productData[productId];
+            if(!data) return;
+
+            modalOverlay.innerHTML = `
+                <div class="modal">
+                    <button class="close-modal" onclick="closeModal()">×</button>
+                    <h3>${data.title}</h3>
+                    <div class="modal-body">${data.content}</div>
+                    <button class="btn btn-primary w-full mt-2" onclick="openWhatsApp()">Tenho Interesse</button>
+                </div>
+            `;
+            modalOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        }
+
+        window.closeModal = function() {
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // Close on overlay click
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // --- 3. WHATSAPP LOGIC ---
+        const contactPhone = "5598982260903"; // Carlos Felipe
+        
+        window.openWhatsApp = function() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const msg = "Olá, Carlos! Vi o site da Spark e gostaria de saber mais sobre os sistemas.";
+            const url = isMobile 
+                ? `https://api.whatsapp.com/send?phone=${contactPhone}&text=${encodeURIComponent(msg)}`
+                : `https://web.whatsapp.com/send?phone=${contactPhone}&text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        window.openWhatsAppCustom = function() {
+            const name = document.getElementById('form-name').value;
+            const interest = document.getElementById('form-interest').value;
+            const message = document.getElementById('form-message').value;
+            
+            const msg = `Olá Carlos, me chamo *${name}*.\nTenho interesse em: *${interest}*.\n\nMensagem: ${message}`;
+            
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const url = isMobile 
+                ? `https://api.whatsapp.com/send?phone=${contactPhone}&text=${encodeURIComponent(msg)}`
+                : `https://web.whatsapp.com/send?phone=${contactPhone}&text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- 4. ANIMATION OBSERVER ---
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+        // --- 5. TABS LOGIC ---
+        window.openTab = function(evt, tabName) {
+            const tabContent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContent.length; i++) {
+                tabContent[i].style.display = "none";
+                tabContent[i].classList.remove('active');
+            }
+            const tabLinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            
+            // Small timeout to allow display:block to render before adding opacity class
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add('active');
+            }, 10);
+            
+            evt.currentTarget.className += " active";
+        }
+
+        // --- 6. HEADER SCROLL EFFECT ---
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // --- 7. MOBILE MENU ---
+        const mobileBtn = document.getElementById('mobile-menu-toggle');
+        const navMenu = document.getElementById('main-nav');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        mobileBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('active'));
+        });
+
+    </script>
+</body>
+</html>
